@@ -1,7 +1,9 @@
 from fastapi import FastAPI,HTTPException
 from prediction import predict_alarm
 from sensor_monitor import classify_distance
-from pydantic import BaseModel,Field
+from pydantic import BaseModel,Field,ValidationError
+import ai_store
+from google.genai._interactions_errors import APIStatusError
 
 # Open the restaurant
 app = FastAPI()
@@ -10,16 +12,14 @@ class AskRequest(BaseModel):
     question:str = Field(min_length=1)
 
 class AskResponse(BaseModel):
-    answer:str = Field(min_length=1)
+    reason:str = Field(min_length=1)
+    state:bool
 
 
 @app.get("/health")
 def get_health():
     return {"status":"Ok"}
 
-@app.get("/classify/{distance}")
-def classify(distance:int):
-    return {"classification":classify_distance(distance)}
 
 @app.get("/alarm_check/{distance}")
 def alarm_check(distance:int,threshold:int):
@@ -32,9 +32,18 @@ def alarm_check(distance:int,threshold:int):
             "alarm_state":predict_alarm(distance,threshold)}
 
 
-@app.post("/ask",response_model= AskResponse)
-def response_ask(req:AskRequest):
-    return {"answer":f"you asked: {req.question}"}
+@app.post("/ask", response_model=AskResponse)
+def response_ask(req: AskRequest) -> AskResponse:
+    try:
+        # response = get_alarm_answer_with_retry(req.question)
+        response = ai_store.get_alarm_answer_valid(req.question)
+    except APIStatusError as e:
+        if e.status_code in (429, 503):
+            raise HTTPException(status_code=503, detail="AI service is busy, try again later")
+        else:
+            raise HTTPException(status_code=500, detail="AI request failed")
+    except ValidationError:
+        raise HTTPException(status_code=502, detail="AI returned an invalid answer")
 
-
+    return AskResponse(state=response.alarm,reason=response.reason)
 
