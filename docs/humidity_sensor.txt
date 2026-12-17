@@ -1,0 +1,20 @@
+HS-50 Humidity Sensor - Datasheet (synthetic, for learning)
+
+1. Overview
+The HS-50 measures relative humidity from 0 % to 100 % RH with an accuracy of +/- 3 % RH. It is used in storage rooms for medical supplies.
+
+2. Alarm limit
+The humidity alarm limit is 70 % RH. When the reading stays above 70 % RH for more than 10 minutes, raise a HIGH_HUMIDITY alarm. Short peaks are normal when a door is opened.
+
+3. Wiring
+Pin 1 is VCC (3.3 V). Pin 2 is the data line (one-wire). Pin 3 is GND. Do not place the sensor next to a heater or a cooling fan.
+
+4. Calibration
+Calibrate every 12 months using a saturated salt test: a sealed container with salt solution gives 75 % RH at 25 C. Adjust the offset if the reading differs by more than 3 % RH.
+
+5. Care
+Do not touch the sensing surface. Clean only with dry air. If the sensor was exposed to condensation, wait 24 hours before trusting the readings.
+
+6. Error codes
+H01: no response on the data line. Check wiring.
+H02: reading above 100 % RH. Replace the sensor.

@@ -1,0 +1,20 @@
+PS-200 Pressure Sensor - Datasheet (synthetic, for learning)
+
+1. Overview
+The PS-200 measures gas pressure from 0 kPa to 600 kPa. It is used in oxygen supply lines. The output is an analog voltage from 0.5 V to 4.5 V.
+
+2. Alarm limit
+The high pressure alarm limit is 450 kPa. The low pressure alarm limit is 100 kPa. A reading below 100 kPa for more than 5 seconds must raise a LOW_PRESSURE alarm.
+
+3. Wiring
+Pin 1 is VCC (5 V). Pin 2 is the analog output. Pin 3 is GND. Keep the cable shorter than 3 meters to avoid noise.
+
+4. Calibration
+Calibrate every 6 months with a reference pressure gauge at 0 kPa and at 400 kPa. The allowed error is +/- 2 kPa.
+
+5. Maintenance
+Never exceed 800 kPa, which permanently damages the sensing element. Inspect the connector for moisture every 3 months. Replace the sensor after 5 years of use.
+
+6. Error codes
+P01: output voltage below 0.4 V. The cable may be broken.
+P02: output voltage above 4.6 V. The sensor may be shorted.

@@ -1,0 +1,18 @@
+TS-100 Temperature Sensor - Datasheet (synthetic, for learning)
+
+1. Overview
+The TS-100 is a digital temperature sensor for medical fridges and incubators. It measures temperature from -40 C to 125 C with an accuracy of +/- 0.5 C between 0 C and 70 C.
+
+2. Alarm limit
+The alarm limit is 85 C. When a reading is equal to or above 85 C, the controller must raise a HIGH_TEMP alarm. Above 100 C the output is unreliable and the sensor should be replaced.
+
+3. Wiring
+Pin 1 is VCC (3.3 V). Pin 2 is the data line (I2C SDA). Pin 3 is the clock line (I2C SCL). Pin 4 is GND. Use a 4.7 kOhm pull-up resistor on both I2C lines.
+
+4. Calibration
+Calibrate the TS-100 every 12 months using a reference probe in an ice bath (0 C). If the reading differs from the reference by more than 1.0 C, adjust the offset value in the configuration register.
+
+5. Error codes
+E01: sensor not found on the I2C bus. Check wiring and pull-up resistors.
+E02: reading out of range (below -40 C or above 125 C). Replace the sensor.
+E03: calibration expired. Calibrate the sensor again.
