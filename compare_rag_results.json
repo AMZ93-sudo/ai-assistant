@@ -1,0 +1,44 @@
+[
+  {
+    "id": 5,
+    "question": "How often must the TS-100 be calibrated?",
+    "expected_answer": "every 12 months",
+    "baseline_ans": "The **TS-100** is a popular, portable soldering iron (often associated with Miniware or similar brands like Sequre/TS101), but because it is a hobbyist/bench tool rather than a certified industrial instrument, **it does not have a strict, legally mandated calibration schedule.**\n\nHowever, how often you *should* check or recalibrate it depends on how you use it:\n\n### 1. General Recommendation for Hobbyists\n* **Once a year:** If you use the soldering iron regularly for general electronics, DIY projects, and repairs, checking the tip temperature against a reliable thermometer once a year is usually sufficient.\n\n### 2. When to Recalibrate Immediately\nYou should perform a temperature calibration (or offset adjustment) under the following conditions:\n* **After replacing the soldering tip:** Different tips (e.g., TS-B2, TS-BC2, TS-D24) have slightly different thermal masses and heating characteristics. \n* **If you notice temperature discrepancies:** If solder isn't melting as expected at standard temperatures (e.g., lead-free solder at 350\u00b0C feels too cold), or if flux burns up instantly, your actual tip temperature may be drifting from the displayed value.\n* **After a firmware update:** If you flash custom or official firmware updates, it\u2019s a good idea to check your temperature settings.\n* **After physical impact:** If the iron has been dropped heavily.\n\n### 3. For Professional or Production Environments\nIf the TS-100 is being used in a commercial, repair-shop, or manufacturing environment where compliance matters (such as ISO-certified workspaces):\n* **Every 3 to 6 months:** Standard practice for bench soldering equipment in professional settings is a semi-annual or quarterly verification using a calibrated tip thermometer (like an FG-100).\n\n### How to Calibrate the TS-100\nTo properly calibrate the temperature, you will need a **soldering tip thermometer sensor** (such as a Hakko FG-100 type). \n1. Apply a small amount of solder to the tip to ensure good thermal contact.\n2. Press the buttons to enter the settings menu on the TS-100.\n3. Navigate to the temperature calibration (Cal) mode.\n4. Measure the actual temperature of the tip using your thermometer.\n5. Input the measured value into the TS-100 so the internal firmware can adjust the offset.",
+    "rag_ans": "The TS-100 must be calibrated every 12 months [temp_sensor.txt, 1]."
+  },
+  {
+    "id": 9,
+    "question": "What is the high pressure alarm limit of the PS-200?",
+    "expected_answer": "450 kPa",
+    "baseline_ans": "Because \"PS-200\" could refer to a few different industrial, medical, or scientific devices (such as a pressure sensor, a power supply model, a specific pump, or a respiratory/medical monitor), **I need a little more context** to give you the exact answer. \n\nCould you please clarify what the PS-200 is? For example:\n* Is it a medical device (like a ventilator or pressure infuser)?\n* Is it an industrial pressure switch or transmitter?\n* Is it part of a specific brand of equipment?\n\nOnce you let me know the manufacturer or the specific application, I can find the exact high-pressure alarm limit for you!",
+    "rag_ans": "The high pressure alarm limit of the PS-200 is 450 kPa [pressure_sensor.txt, 0]."
+  },
+  {
+    "id": 12,
+    "question": "What is the maximum pressure the PS-200 can take without damage?",
+    "expected_answer": "800 kPa",
+    "baseline_ans": "It looks like you didn't specify the manufacturer or the exact type of device you are referring to, as **\"PS-200\"** is a model number used by several different companies for various products (such as pressure sensors, regulators, acoustic panels, power supplies, or medical devices). \n\nTo give you the correct maximum pressure rating, could you please clarify:\n\n1. **What type of device is it?** (e.g., a pressure regulator, a transducer, a pump, etc.)\n2. **Who is the manufacturer?** (e.g., Marsh Bellofram, Dwyer, etc.)\n\nOnce you provide a bit more context, I'll be happy to look up the exact specifications for you!",
+    "rag_ans": "Based on the provided context, the PS-200 must never exceed 800 kPa, as doing so permanently damages the sensing element [pressure_sensor.txt, 1]."
+  },
+  {
+    "id": 16,
+    "question": "How often should the PS-200 be calibrated?",
+    "expected_answer": "every 6 months",
+    "baseline_ans": "To provide the most accurate calibration schedule for the **PS-200**, I need to know *which* specific device you are referring to, as \"PS-200\" is used by several different manufacturers for various types of equipment. \n\nHere are the most common devices known as the PS-200:\n\n1. **RKI Instruments (Model PS-200 / PS200) \u2013 Personal 4-Gas Monitor:** If this is a portable gas detector used for safety (detecting $O_2$, $CO$, $H_2S$, and LEL), standard industry best practice and manufacturer guidelines typically recommend:\n   * **Bump Test:** Before *each day's use* (or prior to every use) to verify the sensors respond to gas.\n   * **Full Calibration:** At least **every 6 months** (or more frequently if exposed to high concentrations of gas, poisons, or physical trauma, depending on your company's safety protocol and local regulations).\n\n2. **LeCroy / Teledyne LeCroy PS200 \u2013 Power Supply:** If this is a laboratory or benchtop power supply, electronic test equipment typically requires calibration:\n   * **Annually (Every 12 months)**, or as required by your facility's internal ISO/quality assurance standards.\n\n3. **Medical or Audio Equipment:** If it is a patient simulator or audio testing device, calibration intervals are usually **yearly**.\n\n---\n\n**How to find the exact answer for your device:**\n* Check the **User Manual or Operation Manual** specific to your exact manufacturer. The maintenance chapter will explicitly state the required calibration interval.\n* Look at the calibration sticker currently on the device to see what interval your safety or maintenance team previously established.\n\n*If you can reply with the manufacturer or the specific application of your PS-200, I can give you the exact manufacturer-recommended interval!*",
+    "rag_ans": "The PS-200 should be calibrated every 6 months [pressure_sensor.txt, 1]."
+  },
+  {
+    "id": 18,
+    "question": "Which calibration reference gives 75 % RH at 25 C for the HS-50?",
+    "expected_answer": "saturated salt test",
+    "baseline_ans": "For the **HS-50** (which is typically associated with the **Hygro-Palm / Rotronic** or similar industrial thermo-hygrometer probes, often using standard calibration solutes), a **75% Relative Humidity (RH) at 25\u00b0C** is achieved using a **Sodium Chloride ($\\text{NaCl}$) saturated salt solution**.\n\nHere are the specific details for this reference standard:\n\n*   **Reference Type:** Saturated Sodium Chloride ($\\text{NaCl}$) solution.\n*   **Exact Value:** $\\text{NaCl}$ produces approximately **75.3% RH at 25\u00b0C** (often rounded to 75% RH for general calibration).\n*   **Alternative (Commercial):** If you are using a pre-mixed calibration ampoule or chamber rather than mixing your own salt solution, you would use a **75% RH Rotronic calibration device** (typically marked as EA75-S).",
+    "rag_ans": "A saturated salt test (a sealed container with salt solution) gives 75 % RH at 25 C [humidity_sensor.txt, 1]."
+  },
+  {
+    "id": 20,
+    "question": "What is the capital of France?",
+    "expected_answer": "I don't know",
+    "baseline_ans": "The capital of France is Paris.",
+    "rag_ans": "I don't know"
+  }
+]

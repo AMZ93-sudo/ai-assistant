@@ -1,0 +1,162 @@
+[
+    {
+        "id": 1,
+        "question": "What is the alarm limit of the TS-100?",
+        "answerable": true,
+        "expected_source": "temp_sensor.txt",
+        "expected_answer": "85 C",
+        "split": "dev"
+    },
+    {
+        "id": 2,
+        "question": "What is the accuracy of the HS-50 humidity measurement?",
+        "answerable": true,
+        "expected_source": "humidity_sensor.txt",
+        "expected_answer": "+/- 3 % RH",
+        "split": "dev"
+    },
+    {
+        "id": 3,
+        "question": "Best pizza in Cairo?",
+        "answerable": false,
+        "expected_source": null,
+        "expected_answer": "I don't know",
+        "split": "dev"
+    },
+    {
+        "id": 4,
+        "question": "What is the low pressure alarm limit of the PS-200?",
+        "answerable": true,
+        "expected_source": "pressure_sensor.txt",
+        "expected_answer": "100 kPa",
+        "split": "dev"
+    },
+    {
+        "id": 5,
+        "question": "How often must the TS-100 be calibrated?",
+        "answerable": true,
+        "expected_source": "temp_sensor.txt",
+        "expected_answer": "every 12 months",
+        "split": "held_out"
+    },
+    {
+        "id": 6,
+        "question": "How long must humidity stay above 70 % RH before the alarm is raised?",
+        "answerable": true,
+        "expected_source": "humidity_sensor.txt",
+        "expected_answer": "more than 10 minutes",
+        "split": "dev"
+    },
+    {
+        "id": 7,
+        "question": "What is the price of the TS-100?",
+        "answerable": false,
+        "expected_source": null,
+        "expected_answer": "I don't know",
+        "split": "dev"
+    },
+    {
+        "id": 8,
+        "question": "What does error E03 mean?",
+        "answerable": true,
+        "expected_source": "temp_sensor.txt",
+        "expected_answer": "calibration expired",
+        "split": "dev"
+    },
+    {
+        "id": 9,
+        "question": "What is the high pressure alarm limit of the PS-200?",
+        "answerable": true,
+        "expected_source": "pressure_sensor.txt",
+        "expected_answer": "450 kPa",
+        "split": "held_out"
+    },
+    {
+        "id": 10,
+        "question": "What is pin 4 of the TS-100?",
+        "answerable": true,
+        "expected_source": "temp_sensor.txt",
+        "expected_answer": "GND",
+        "split": "dev"
+    },
+    {
+        "id": 11,
+        "question": "What should I do after the HS-50 was exposed to condensation?",
+        "answerable": true,
+        "expected_source": "humidity_sensor.txt",
+        "expected_answer": "wait 24 hours",
+        "split": "dev"
+    },
+    {
+        "id": 12,
+        "question": "What is the maximum pressure the PS-200 can take without damage?",
+        "answerable": true,
+        "expected_source": "pressure_sensor.txt",
+        "expected_answer": "800 kPa",
+        "split": "held_out"
+    },
+    {
+        "id": 13,
+        "question": "Who is the manager of the factory that makes the sensors?",
+        "answerable": false,
+        "expected_source": null,
+        "expected_answer": "I don't know",
+        "split": "dev"
+    },
+    {
+        "id": 14,
+        "question": "What pull-up resistor does the TS-100 need on the I2C lines?",
+        "answerable": true,
+        "expected_source": "temp_sensor.txt",
+        "expected_answer": "4.7 kOhm",
+        "split": "dev"
+    },
+    {
+        "id": 15,
+        "question": "What does error H02 mean?",
+        "answerable": true,
+        "expected_source": "humidity_sensor.txt",
+        "expected_answer": "reading above 100 % RH, replace the sensor",
+        "split": "dev"
+    },
+    {
+        "id": 16,
+        "question": "How often should the PS-200 be calibrated?",
+        "answerable": true,
+        "expected_source": "pressure_sensor.txt",
+        "expected_answer": "every 6 months",
+        "split": "held_out"
+    },
+    {
+        "id": 17,
+        "question": "Who won the football world cup in 2022?",
+        "answerable": false,
+        "expected_source": null,
+        "expected_answer": "I don't know",
+        "split": "dev"
+    },
+    {
+        "id": 18,
+        "question": "Which calibration reference gives 75 % RH at 25 C for the HS-50?",
+        "answerable": true,
+        "expected_source": "humidity_sensor.txt",
+        "expected_answer": "saturated salt test",
+        "split": "held_out"
+    },
+    {
+        "id": 19,
+        "question": "What is the output voltage range of the PS-200?",
+        "answerable": true,
+        "expected_source": "pressure_sensor.txt",
+        "expected_answer": "0.5 V to 4.5 V",
+        "split": "dev"
+    },
+    {
+        "id": 20,
+        "question": "What is the capital of France?",
+        "answerable": false,
+        "expected_source": null,
+        "expected_answer": "I don't know",
+        "split": "held_out"
+    }
+]
