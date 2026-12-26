@@ -90,7 +90,8 @@ def test_prompt_contains_rules_and_question(monkeypatch):
     monkeypatch.setattr(ai_store,"get_llm_response",fake_llm)
     result = ai_store.get_alarm_answer("Distance is 7cm. Alarm?")
 
-    assert "less than or equal" in seen[0] #look for specific string inside pre-defined prompt
+    # d19: prompt/v2 says "bigger than or equal" (v1 said "less than or equal"), so the test now looks for the new words.
+    assert "bigger than or equal" in seen[0]
     assert "Distance is 7cm. Alarm?" in seen[0] #check for user question inside prompt
 
 def test_valid_retry_second_ok (monkeypatch):

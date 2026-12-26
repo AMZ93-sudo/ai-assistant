@@ -20,4 +20,12 @@ def test_response_ask(monkeypatch):
 def test_empty_request():
     r=client.post("/ask",json={"question":""})
     assert r.status_code == 422
+
+def test_ask_docs(monkeypatch):
+    # Fake the whole RAG pipeline so the test needs no model, no Chroma and no Gemini call.
+    monkeypatch.setattr(main.rag_answer,"answer_with_rag",lambda p : "FAKE")
+    r=client.post("/ask_doc",json={"question":"Hello fake"})
+
+    assert r.status_code == 200
+    assert r.json() == {"answer":"FAKE"}
     

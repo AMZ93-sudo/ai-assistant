@@ -4,6 +4,7 @@ from sensor_monitor import classify_distance
 from pydantic import BaseModel,Field,ValidationError
 import ai_store
 from google.genai._interactions_errors import APIStatusError
+import rag_answer  # d18: our RAG pipeline (retrieve + prompt + LLM)
 
 # Open the restaurant
 app = FastAPI()
@@ -14,6 +15,9 @@ class AskRequest(BaseModel):
 class AskResponse(BaseModel):
     reason:str = Field(min_length=1)
     state:bool
+
+class DocResponse(BaseModel):
+    answer:str
 
 
 @app.get("/health")
@@ -46,4 +50,13 @@ def response_ask(req: AskRequest) -> AskResponse:
         raise HTTPException(status_code=502, detail="AI returned an invalid answer")
 
     return AskResponse(state=response.alarm,reason=response.reason)
+
+# Question about our DOCUMENTS (RAG). /ask is the alarm endpoint; this one returns free text with citations.
+@app.post("/ask_doc",response_model=DocResponse)
+def ask_docs (req:AskRequest)->DocResponse:
+    text= rag_answer.answer_with_rag(req.question)
+    return DocResponse(answer=text)
+
+
+
 

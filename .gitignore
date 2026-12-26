@@ -4,3 +4,4 @@ __pycache__/
 venv/
 .env
 .venv-old/
+chroma_db/
